@@ -101,9 +101,11 @@ function setBusy(value) {
   window.InspectionViews?.setBusy(value);
   window.Navigation?.setBusy(value);
   window.ReservationUI?.setBusy(value);
+  window.AvailableAddresses?.setBusy(value);
 }
 
 function clearSelection() {
+  window.AvailableAddresses?.reset();
   recordCache = {};
   window.Navigation?.cleared();
   window.ScopeCapacity?.reset();
@@ -279,6 +281,7 @@ function selectScope(scope, kind = null) {
   recordCache = {};
   recordsLoaded = false; recordData = []; recordPage = 0;
   selectedScope = scope;
+  window.AvailableAddresses?.reset();
   window.ReservationUI?.setBusy(busy);
   window.ScopeCapacity?.selectionChanged(connectedServer, scope);
   window.InspectionViews?.scope(scope.scopeId);

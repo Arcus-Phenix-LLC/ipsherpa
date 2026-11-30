@@ -469,3 +469,22 @@ disposable reservation's name and description, compare before/after values,
 verify fixed IP/MAC/type/options, and test clearing its description. Also change
 metadata externally after loading the table to verify stale edits are blocked.
 No live tests or runtime logs are committed.
+
+## Available according to DHCP (0.12.0 candidate)
+
+Select a scope and open Available addresses, then Load addresses. This read-only
+view subtracts exclusions, all returned lease records (including non-active
+states), and reservations from the union of configured allocation ranges. It
+shows individual IPs, 100 per page, using intervals rather than materializing
+an entire IPv4 pool. Paging makes no network queries.
+
+All required datasets must load from the same server/scope; unavailable ranges,
+exclusions, leases or reservations prevent a result. Sequential queries are not
+an atomic server snapshot. Refresh before relying on old results. This is not
+static-device discovery: DNS, ICMP and TCP probes are not implemented here, and
+an address absent from DHCP records may still be in use. Policy/class-specific
+allocation restrictions are not modeled. No DHCP changes or network probes occur.
+
+Changing scope/connection or attempting a reservation write clears this view.
+The candidate also includes the pending 0.11 lease-to-reservation shortcut.
+Live validation is pending; tests contain synthetic addresses only.

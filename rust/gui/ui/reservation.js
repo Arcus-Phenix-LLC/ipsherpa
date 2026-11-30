@@ -40,7 +40,7 @@
   let result;
   try{result=await window.__TAURI__.core.invoke('create_reservation',{token:reviewed});}
   catch(error){result={status:'unknown',message:`Outcome unknown. Inspect DHCP Manager before trying again. ${String(error)}`};}
-  finally{pending=false;finished=true;recordCache={};recordsLoaded=false;recordData=[];recordBody.replaceChildren();recordStatus.textContent="Reservation operation completed. Refresh records to reload server data.";emptyRecords("Refresh required", "The record snapshots have been cleared. Use Refresh records to load current data.");window.ScopeCapacity?.selectionChanged(connectedServer,selectedScope);setBusy(false);}
+  finally{pending=false;finished=true;window.AvailableAddresses?.reset();recordCache={};recordsLoaded=false;recordData=[];recordBody.replaceChildren();recordStatus.textContent="Reservation operation completed. Refresh records to reload server data.";emptyRecords("Refresh required", "The record snapshots have been cleared. Use Refresh records to load current data.");window.ScopeCapacity?.selectionChanged(connectedServer,selectedScope);setBusy(false);}
   status(result.message);$('create').hidden=true;$('edit').hidden=true;$('preview').hidden=true;$('cancel').textContent='Close';$('confirm').disabled=true;controls();
  });
  const menu=document.getElementById('lease-menu'),menuAction=document.getElementById('lease-menu-reserve'),menuNote=document.getElementById('lease-menu-note');

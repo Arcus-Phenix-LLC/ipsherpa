@@ -12,6 +12,7 @@
   <script src="inspection.js" defer></script>
   <script src="multiserver.js" defer></script>
   <script src="navigation.js" defer></script>
+  <script src="available.js" defer></script>
   <script src="reservation.js" defer></script>
 </head>
 <body>
@@ -40,7 +41,7 @@
         </div>
         <p id="profiles-message" class="hint">Save server names for reuse. Select a saved server, then Connect. No credentials are stored.</p>
       </section>
-      <p class="sidebar-foot">IPSherpa 0.11.0 · Reservations enabled</p>
+      <p class="sidebar-foot">IPSherpa 0.12.0 · Reservations enabled</p>
     </aside>
     <main id="workspace">
       <header class="workspace-header">
@@ -78,6 +79,7 @@
           <button id="tab-overview" class="scope-tab" type="button" role="tab" aria-selected="true" aria-controls="scope-overview">Overview</button>
           <button id="tab-leases" class="tab scope-tab" type="button" role="tab" aria-selected="false" aria-controls="records-results" tabindex="-1">Leases</button>
           <button id="tab-reservations" class="tab scope-tab" type="button" role="tab" aria-selected="false" aria-controls="records-results" tabindex="-1">Reservations</button>
+          <button id="tab-available" class="scope-tab" type="button" role="tab" aria-selected="false" aria-controls="scope-available" tabindex="-1">Available addresses</button>
           <button id="tab-options" class="scope-tab" type="button" role="tab" aria-selected="false" aria-controls="scope-options" tabindex="-1">Options</button>
         </div>
         <div id="scope-overview" role="tabpanel" aria-labelledby="tab-overview"><dl id="selected-scope-summary" class="scope-summary"></dl>        <section id="capacity-panel" class="capacity-panel">
@@ -98,6 +100,7 @@
             <p class="hint record-hint">Overview values and record tables refresh separately.</p>
           </div>
         </section></div>
+        <div id="scope-available" role="tabpanel" aria-labelledby="tab-available" hidden><h2 class="view-heading">Available according to DHCP</h2><p class="hint record-hint">Configured allocation ranges minus exclusions, all returned lease records and reservations. No DNS, ping or port probes are performed. This is a snapshot, not proof that an address is unused on the network.</p><div class="capacity-heading"><p id="available-context" class="hint"></p><button id="available-load" type="button" class="secondary">Load addresses</button></div><p id="available-status" class="status" role="status">Not loaded</p><div class="table-wrapper"><table class="exclusions-table"><caption class="sr-only">Addresses available according to the DHCP snapshot</caption><thead><tr><th>IP address</th></tr></thead><tbody id="available-rows"></tbody></table></div><div class="pager"><button id="available-prev" type="button" class="secondary" disabled>Previous</button><span id="available-page"></span><button id="available-next" type="button" class="secondary" disabled>Next</button></div></div>
         <div id="scope-options" role="tabpanel" aria-labelledby="tab-options" hidden><section id="options-panel" class="card capacity-panel"><h2 class="view-heading">Scope options</h2><p class="hint">Explicit standard options at this scope only. Inherited server options, vendor/user classes, reservation overrides and policy options are not included. Empty results do not mean clients receive no options.</p><p id="options-context" class="hint"></p><button type="button" id="options-load" class="secondary" disabled>Load scope options</button><p id="options-status" role="status" aria-live="polite">Not loaded</p><ul id="options-errors" class="error" hidden></ul><div class="table-wrapper"><table><caption class="sr-only">Scope options</caption><thead><tr><th scope="col">Setting / counter</th><th scope="col">Type / source</th><th scope="col">Values</th></tr></thead><tbody id="options-rows"></tbody></table></div></section></div>
         <div id="records-results" role="tabpanel" aria-labelledby="tab-leases" aria-busy="false">
           <div class="filters">

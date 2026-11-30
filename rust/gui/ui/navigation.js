@@ -14,7 +14,7 @@
  }
  function renderScope(){
   for(const button of scopeTabs){const active=button.id===`tab-${scopeView}`;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;}
-  $('scope-overview').hidden=scopeView!=='overview';$('scope-options').hidden=scopeView!=='options';
+  $('scope-available').hidden=scopeView!=='available';$('scope-overview').hidden=scopeView!=='overview';$('scope-options').hidden=scopeView!=='options';
   $('records-results').hidden=!['leases','reservations'].includes(scopeView);
   $('records-refresh').hidden=!['leases','reservations'].includes(scopeView);
  }
